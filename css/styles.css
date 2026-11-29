@@ -1800,6 +1800,11 @@ button:focus-visible {
   }
 }
 
+/* Fotos con la cara arriba: que el recorte no la corte en móvil */
+.showroom-panel__media--top {
+  object-position: 50% 22%;
+}
+
 .showroom-panel .listing-card__cta {
   margin-top: var(--space-2);
 }
