@@ -3504,3 +3504,16 @@ p.image-note,
     gap: 1rem;
   }
 }
+
+/* Pie: enlace a Instagram con su icono (Phosphor Light) */
+.site-footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.site-footer__icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
