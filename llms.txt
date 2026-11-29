@@ -12,7 +12,7 @@
 ## Services
 
 - [Property management and oversight](https://aeproperties.es/en/servicios.html): regular visits and condition reports, home preparation before arrival, incidents, keys, access and deliveries, coordination of cleaning, gardens, pools, repairs and installation maintenance. Technical work is done by specialised professionals selected and overseen by AE.
-- [Concierge and personalised assistance](https://aeproperties.es/en/servicios.html): pre-arrival shopping, private chef, laundry and upholstery cleaning, parcels, transfers and bookings, private events, pet and vehicle care.
+- [Concierge and personalised assistance](https://aeproperties.es/en/concierge.html): pre-arrival shopping, private chef, laundry and upholstery cleaning, parcels, transfers and bookings, private events, pet and vehicle care. Services are grouped in seven categories: [home](https://aeproperties.es/en/concierge-casa.html), [car](https://aeproperties.es/en/concierge-coche.html), [garden](https://aeproperties.es/en/concierge-jardin.html), [beauty](https://aeproperties.es/en/concierge-belleza.html), [events](https://aeproperties.es/en/concierge-eventos.html), [pets](https://aeproperties.es/en/concierge-mascotas.html) and [children](https://aeproperties.es/en/concierge-ninos.html).
 - [Renovation management and supervision](https://aeproperties.es/en/servicios.html): review of proposals and budgets, coordination of architects and contractors, site visits, photo reports, budget and payment control. AE coordinates and follows up; it is not a building contractor or architecture firm.
 - [Real estate](https://aeproperties.es/en/servicios.html): discreet, selected transactions for owners, buyers and investors through a private client portfolio and partner network.
 
@@ -20,6 +20,7 @@
 
 - [Home](https://aeproperties.es/en/index.html): overview and owner reviews
 - [Services and FAQ](https://aeproperties.es/en/servicios.html)
+- [Concierge](https://aeproperties.es/en/concierge.html): concierge services by category
 - [About us](https://aeproperties.es/en/nosotros.html): story, mission and values (trust, discretion, proximity, transparency)
 - [Contact](https://aeproperties.es/en/contacto.html): private enquiry form
 
