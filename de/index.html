@@ -162,7 +162,7 @@
 
   <link
     rel="stylesheet"
-    href="../css/styles.css?v=20261119"
+    href="../css/styles.css?v=20261141"
   >
 
   <link
@@ -204,12 +204,6 @@
   <!-- JavaScript -->
   <script
     src="../js/main.js?v=20260923"
-    defer
-  ></script>
-
-  <!-- Showroom 3D (nur auf der Startseite). Three.js und GSAP lädt das Skript selbst, nur auf dem Desktop -->
-  <script
-    src="../js/showroom-3d.js?v=20261119"
     defer
   ></script>
 </head>
@@ -314,6 +308,15 @@
               href="nosotros.html"
             >
               Über uns
+            </a>
+          </li>
+
+          <li>
+            <a
+              class="site-nav__link"
+              href="newsletter.html"
+            >
+              Newsletter
             </a>
           </li>
 
@@ -653,120 +656,38 @@
 
 
     <!-- ==============================================================
-         SHOWROOM 3D — LEISTUNGEN / UNSERE GESCHICHTE / KONTAKT
-         Three.js-Szene, geladen von js/showroom-3d.js.
+         ACCESOS: CONCIERGE / PROPIEDADES / NEWSLETTER
          ============================================================== -->
 
-    <section
-      class="showroom-3d"
-      aria-label="AE Property Management entdecken"
-    >
-      <div
-        class="showroom-3d__stage"
-        id="showroom3dStage"
-        aria-hidden="true"
-      ></div>
-
-      <!--
-        Echte Links: immer im HTML vorhanden für Suchmaschinen und
-        Screenreader. Standardmäßig visuell ausgeblendet; werden bei
-        Tastaturfokus eingeblendet (wie der Skip-Link oben), und
-        js/showroom-3d.js zeigt sie vollständig, falls der Browser kein
-        WebGL unterstützt oder die 3D-Szene nicht starten kann.
-      -->
-
-      <nav
-        class="showroom-3d__fallback"
-        id="showroom3dFallback"
-        aria-label="AE Property Management entdecken"
-      >
-        <a class="sr-only" href="servicios.html">Leistungen</a>
-        <a class="sr-only" href="nosotros.html">Über uns</a>
-        <a class="sr-only" href="contacto.html">Kontakt</a>
-      </nav>
-
-      <!--
-        Version für Touch-Geräte: Bildkarten, ohne 3D. Nur sichtbar
-        auf Geräten ohne echtes Hover (siehe css/styles.css und
-        js/showroom-3d.js).
-      -->
-
-      <nav
-        class="showroom-mobile-cards home-showroom__track"
-        aria-label="AE Property Management entdecken"
-      >
-        <a
-          class="showroom-panel"
-          href="servicios.html"
-        >
-          <img
-            class="showroom-panel__media"
-            src="../assets/images/services/services-hero.webp"
-            alt=""
-            loading="lazy"
-          >
-
+    <section class="home-access" aria-label="Concierge, Immobilien und Newsletter">
+      <nav class="home-showroom__track" aria-label="Concierge, Immobilien und Newsletter">
+        <a class="showroom-panel" href="concierge.html">
+          <img class="showroom-panel__media" src="../assets/images/home/interior-property.webp" alt="" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="showroom-panel__scrim" aria-hidden="true"></span>
-
           <span class="showroom-panel__content">
-            <span class="showroom-panel__title">
-              Leistungen
-            </span>
-
-            <span class="showroom-panel__text">
-              Betreuung, Instandhaltung und Störungsmanagement.
-            </span>
-
+            <span class="showroom-panel__title">Privater Concierge</span>
+            <span class="showroom-panel__text">Haus, Auto, Garten, Events, Haustiere und Kinder, über einen einzigen Kontakt.</span>
+            <span class="listing-card__cta">Concierge ansehen</span>
           </span>
         </a>
 
-        <a
-          class="showroom-panel"
-          href="nosotros.html"
-        >
-          <img
-            class="showroom-panel__media"
-            src="../assets/images/about/andrea-foot.webp"
-            alt=""
-            loading="lazy"
-          >
-
+        <a class="showroom-panel" href="propiedades.html">
+          <img class="showroom-panel__media" src="../assets/images/propiedades/son-tranquil/04.webp" alt="" width="2000" height="1334" loading="lazy" decoding="async">
           <span class="showroom-panel__scrim" aria-hidden="true"></span>
-
           <span class="showroom-panel__content">
-            <span class="showroom-panel__title">
-              Über uns
-            </span>
-
-            <span class="showroom-panel__text">
-              Lokale Präsenz auf Mallorca, persönlich und nah.
-            </span>
-
+            <span class="showroom-panel__title">Unsere Immobilien</span>
+            <span class="showroom-panel__text">Eine private Auswahl an Häusern zum Verkauf auf Mallorca.</span>
+            <span class="listing-card__cta">Immobilien ansehen</span>
           </span>
         </a>
 
-        <a
-          class="showroom-panel"
-          href="contacto.html"
-        >
-          <img
-            class="showroom-panel__media"
-            src="../assets/images/home/mallorca.webp"
-            alt=""
-            loading="lazy"
-          >
-
+        <a class="showroom-panel" href="newsletter.html">
+          <img class="showroom-panel__media" src="../assets/images/about/about-detail.webp" alt="" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="showroom-panel__scrim" aria-hidden="true"></span>
-
           <span class="showroom-panel__content">
-            <span class="showroom-panel__title">
-              Kontakt
-            </span>
-
-            <span class="showroom-panel__text">
-              Sprechen wir über Ihre Immobilie.
-            </span>
-
+            <span class="showroom-panel__title">Newsletter</span>
+            <span class="showroom-panel__text">Neuigkeiten, Tipps und Immobilien auf Mallorca.</span>
+            <span class="listing-card__cta">Newsletter lesen</span>
           </span>
         </a>
       </nav>
@@ -991,6 +912,12 @@
           <li>
             <a href="nosotros.html">
               Über uns
+            </a>
+          </li>
+
+          <li>
+            <a href="newsletter.html">
+              Newsletter
             </a>
           </li>
 

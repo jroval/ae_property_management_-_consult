@@ -162,7 +162,7 @@
 
   <link
     rel="stylesheet"
-    href="../css/styles.css?v=20261119"
+    href="../css/styles.css?v=20261141"
   >
 
   <link
@@ -204,12 +204,6 @@
   <!-- JavaScript -->
   <script
     src="../js/main.js?v=20260923"
-    defer
-  ></script>
-
-  <!-- Showroom 3D (home page only). Three.js and GSAP are loaded by the script itself, desktop only -->
-  <script
-    src="../js/showroom-3d.js?v=20261119"
     defer
   ></script>
 </head>
@@ -314,6 +308,15 @@
               href="nosotros.html"
             >
               About us
+            </a>
+          </li>
+
+          <li>
+            <a
+              class="site-nav__link"
+              href="newsletter.html"
+            >
+              Newsletter
             </a>
           </li>
 
@@ -651,119 +654,38 @@
 
 
     <!-- ==============================================================
-         SHOWROOM 3D — SERVICES / OUR STORY / CONTACT
-         Three.js scene mounted by js/showroom-3d.js.
+         ACCESOS: CONCIERGE / PROPIEDADES / NEWSLETTER
          ============================================================== -->
 
-    <section
-      class="showroom-3d"
-      aria-label="Explore AE Property Management"
-    >
-      <div
-        class="showroom-3d__stage"
-        id="showroom3dStage"
-        aria-hidden="true"
-      ></div>
-
-      <!--
-        Real links: always present for search engines and screen
-        readers. Visually hidden by default; shown on keyboard focus
-        (same as the skip-link above), and js/showroom-3d.js reveals
-        them fully if the browser doesn't support WebGL or if the 3D
-        scene fails to start.
-      -->
-
-      <nav
-        class="showroom-3d__fallback"
-        id="showroom3dFallback"
-        aria-label="Explore AE Property Management"
-      >
-        <a class="sr-only" href="servicios.html">Services</a>
-        <a class="sr-only" href="nosotros.html">About us</a>
-        <a class="sr-only" href="contacto.html">Contact</a>
-      </nav>
-
-      <!--
-        Touch version: photo cards, no 3D. Visible only on devices
-        without real hover (see css/styles.css and js/showroom-3d.js).
-      -->
-
-      <nav
-        class="showroom-mobile-cards home-showroom__track"
-        aria-label="Explore AE Property Management"
-      >
-        <a
-          class="showroom-panel"
-          href="servicios.html"
-        >
-          <img
-            class="showroom-panel__media"
-            src="../assets/images/services/services-hero.webp"
-            alt=""
-            loading="lazy"
-          >
-
+    <section class="home-access" aria-label="Concierge, listings and newsletter">
+      <nav class="home-showroom__track" aria-label="Concierge, listings and newsletter">
+        <a class="showroom-panel" href="concierge.html">
+          <img class="showroom-panel__media" src="../assets/images/home/interior-property.webp" alt="" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="showroom-panel__scrim" aria-hidden="true"></span>
-
           <span class="showroom-panel__content">
-            <span class="showroom-panel__title">
-              Services
-            </span>
-
-            <span class="showroom-panel__text">
-              Oversight, maintenance and issue management.
-            </span>
-
+            <span class="showroom-panel__title">Private concierge</span>
+            <span class="showroom-panel__text">Home, car, garden, events, pets and children, through a single contact.</span>
+            <span class="listing-card__cta">See concierge</span>
           </span>
         </a>
 
-        <a
-          class="showroom-panel"
-          href="nosotros.html"
-        >
-          <img
-            class="showroom-panel__media"
-            src="../assets/images/about/andrea-foot.webp"
-            alt=""
-            loading="lazy"
-          >
-
+        <a class="showroom-panel" href="propiedades.html">
+          <img class="showroom-panel__media" src="../assets/images/propiedades/son-tranquil/04.webp" alt="" width="2000" height="1334" loading="lazy" decoding="async">
           <span class="showroom-panel__scrim" aria-hidden="true"></span>
-
           <span class="showroom-panel__content">
-            <span class="showroom-panel__title">
-              About us
-            </span>
-
-            <span class="showroom-panel__text">
-              A local presence in Mallorca, with a personal touch.
-            </span>
-
+            <span class="showroom-panel__title">Our listings</span>
+            <span class="showroom-panel__text">A private selection of homes for sale in Mallorca.</span>
+            <span class="listing-card__cta">See our listings</span>
           </span>
         </a>
 
-        <a
-          class="showroom-panel"
-          href="contacto.html"
-        >
-          <img
-            class="showroom-panel__media"
-            src="../assets/images/home/mallorca.webp"
-            alt=""
-            loading="lazy"
-          >
-
+        <a class="showroom-panel" href="newsletter.html">
+          <img class="showroom-panel__media" src="../assets/images/about/about-detail.webp" alt="" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="showroom-panel__scrim" aria-hidden="true"></span>
-
           <span class="showroom-panel__content">
-            <span class="showroom-panel__title">
-              Contact
-            </span>
-
-            <span class="showroom-panel__text">
-              Let's talk about your property.
-            </span>
-
+            <span class="showroom-panel__title">Newsletter</span>
+            <span class="showroom-panel__text">News, advice and properties in Mallorca.</span>
+            <span class="listing-card__cta">Read the newsletter</span>
           </span>
         </a>
       </nav>
@@ -988,6 +910,12 @@
           <li>
             <a href="nosotros.html">
               About us
+            </a>
+          </li>
+
+          <li>
+            <a href="newsletter.html">
+              Newsletter
             </a>
           </li>
 

@@ -2,9 +2,7 @@
 
 Web corporativa multipágina y multiidioma para una empresa de gestión de
 propiedades de lujo en Mallorca. Desarrollada con HTML5, CSS3 y
-JavaScript vanilla, sin frameworks de UI ni pasos de build — con una
-única excepción deliberada: la escena 3D de la home usa Three.js y GSAP
-(ver más abajo).
+JavaScript vanilla, sin frameworks de UI ni pasos de build.
 
 ## Stack técnico
 
@@ -13,12 +11,6 @@ JavaScript vanilla, sin frameworks de UI ni pasos de build — con una
 - JavaScript vanilla en `js/main.js` (menú móvil, carrusel del hero,
   selector de idioma, validación de formulario, desplegable accesible
   personalizado en Contacto, reseñas expandibles en la home)
-- **Excepción:** `js/showroom-3d.js` monta una escena 3D real (Three.js
-  r149 + GSAP 3.12.5, cargados por CDN) solo en la sección "showroom" de
-  la home. Es la única dependencia externa de todo el proyecto; el resto
-  del sitio sigue siendo 100% vanilla. En dispositivos sin hover real
-  (táctiles) la escena ni se inicializa: se muestran en su lugar tarjetas
-  con foto en CSS puro (`.showroom-mobile-cards`)
 - Sin dependencias de build (no npm, no bundlers) — el proyecto se abre y
   se sirve directamente
 
@@ -57,8 +49,7 @@ AE PROPERTY/
 │   ├── styles.css       → Estilos generales de layout y secciones
 │   └── responsive.css   → Media queries (mobile-first)
 ├── js/
-│   ├── main.js          → Menú móvil, carrusel, idioma, formulario, desplegable de Contacto, reseñas
-│   └── showroom-3d.js   → Escena 3D del showroom de la home (Three.js + GSAP)
+│   └── main.js          → Menú móvil, carrusel, idioma, formulario, desplegable de Contacto, reseñas
 ├── assets/
 │   ├── images/          → Imágenes optimizadas del sitio (hero/, services/, about/, home/)
 │   ├── icons/           → Favicons PNG (favicon-16x16, favicon-32x32, apple-touch-icon, android-chrome)
@@ -97,7 +88,7 @@ dominios distintos por país, ya que concentra toda la autoridad SEO en un
 **Orden de trabajo:** el contenido se desarrolla primero íntegramente en
 español; inglés y alemán se añaden después traduciendo sobre la
 plantilla ya validada. Al cerrar una funcionalidad nueva en español
-(por ejemplo, el showroom 3D) se replica después en `en/` y `de/`.
+(por ejemplo, la newsletter) se replica después en `en/` y `de/`.
 
 ## Sistema visual
 
@@ -137,7 +128,7 @@ Todas las variables completas están documentadas en `css/variables.css`.
 ## Convenciones de código
 
 - **Nomenclatura de clases CSS:** kebab-case descriptivo por componente
-  (ej. `.hero-carousel`, `.showroom-3d`, `.btn--primary`). No se usan
+  (ej. `.hero-carousel`, `.showroom-panel`, `.btn--primary`). No se usan
   abreviaturas ambiguas.
 - **Metodología:** clases reutilizables y de bajo acoplamiento, evitando
   selectores anidados profundos. Mobile-first en todas las media queries.
@@ -147,15 +138,14 @@ Todas las variables completas están documentadas en `css/variables.css`.
   referencia los recursos compartidos con `../` (ej. `../css/styles.css`,
   `../assets/logo/logo_ae.png`).
 - **Caché:** los CSS/JS compartidos (`styles.css`, `components.css`,
-  `responsive.css`, `main.js`, `showroom-3d.js`) llevan un parámetro
+  `responsive.css`, `main.js`) llevan un parámetro
   `?v=AAAAMMDD` en su URL para forzar la recarga en el navegador;
   súbelo en cada página que enlace el archivo que toques.
   `main.js` ya está versionado en las 27 páginas del sitio; el resto
   de archivos solo llevan versión en las páginas donde se han editado
   hasta ahora (no es todavía una cobertura 100% uniforme).
 - **JavaScript:** `main.js` para todo el comportamiento general del
-  sitio; `showroom-3d.js` aislado y con su propio *fallback* accesible
-  si WebGL no está disponible o falla la inicialización.
+  sitio.
 
 ## SEO y accesibilidad
 
@@ -187,8 +177,8 @@ desarrollo.
 - [x] Arquitectura multiidioma, CSS, JS y sistema visual completos
 - [x] Todas las páginas (home, servicios, nosotros, contacto, legales,
       404, gracias) en los 3 idiomas
-- [x] Showroom 3D de la home (Three.js) con *fallback* de tarjetas en
-      móvil
+- [x] Accesos de la home a Concierge, Propiedades y Newsletter (tarjetas
+      con foto, solo CSS)
 - [x] SEO on-page: títulos, metadescripciones, Open Graph, breadcrumbs,
       FAQ schema, robots.txt
 - [x] Logo real, favicon e iconos de dispositivo aplicados
