@@ -40,7 +40,7 @@ jobs:
 
       - name: Publicar si hay cambios
         run: |
-          git add -A data assets/images/newsletter es en de
+          git add -A data assets/images/newsletter es en de sitemap.xml
           if git diff --cached --quiet; then
             echo "Sin newsletters nuevas."
             exit 0

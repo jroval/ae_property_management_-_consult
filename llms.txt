@@ -21,6 +21,7 @@
 - [Home](https://aeproperties.es/en/index.html): overview and owner reviews
 - [Services and FAQ](https://aeproperties.es/en/servicios.html)
 - [Concierge](https://aeproperties.es/en/concierge.html): concierge services by category
+- [Newsletter](https://aeproperties.es/en/newsletter.html): every newsletter Andrea sends to clients (news, partnerships, team and property updates), published automatically
 - [About us](https://aeproperties.es/en/nosotros.html): story, mission and values (trust, discretion, proximity, transparency)
 - [Contact](https://aeproperties.es/en/contacto.html): private enquiry form
 

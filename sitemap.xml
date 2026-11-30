@@ -499,4 +499,53 @@
     <priority>0.3</priority>
   </url>
 
+  <!-- newsletter:inicio -->
+  <url>
+    <loc>https://aeproperties.es/es/newsletter.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aeproperties.es/es/newsletter.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeproperties.es/en/newsletter.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://aeproperties.es/de/newsletter.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeproperties.es/en/newsletter.html" />
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://aeproperties.es/en/newsletter.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aeproperties.es/es/newsletter.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeproperties.es/en/newsletter.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://aeproperties.es/de/newsletter.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeproperties.es/en/newsletter.html" />
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://aeproperties.es/de/newsletter.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aeproperties.es/es/newsletter.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeproperties.es/en/newsletter.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://aeproperties.es/de/newsletter.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeproperties.es/en/newsletter.html" />
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://aeproperties.es/en/newsletter-2026-11-drive-arrive-in-style-exclusive-perks-for-your-next-stay.html</loc>
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://aeproperties.es/en/newsletter-2026-10-meet-our-new-staff.html</loc>
+    <lastmod>2026-10-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- newsletter:fin -->
+
 </urlset>

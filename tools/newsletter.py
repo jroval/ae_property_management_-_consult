@@ -463,7 +463,40 @@ def main():
     DATA.parent.mkdir(exist_ok=True)
     write(DATA, json.dumps(items, ensure_ascii=False, indent=2) + "\n")
     build_listing(items, nl_lang, subscribe)
+    update_sitemap(items, nl_lang)
     print(f"{new} nuevas, {len(items)} en total.")
+
+
+def update_sitemap(items, nl_lang):
+    """Rehace en sitemap.xml el bloque de la newsletter (entre sus dos comentarios)."""
+    path = ROOT / "sitemap.xml"
+    if not path.exists():
+        return
+    s = path.read_text(encoding="utf-8")
+    s = re.sub(r"\n*  <!-- newsletter:inicio -->.*?<!-- newsletter:fin -->\n", "\n", s, flags=re.S)
+    urls = []
+    if items:  # sin números, el listado es noindex y no va al sitemap
+        last = max(it["date"] for it in items)
+        alts = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/newsletter.html" />' for l in LANGS)
+        for l in LANGS:
+            urls.append(f"""  <url>
+    <loc>{SITE}/{l}/newsletter.html</loc>
+{alts}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/en/newsletter.html" />
+    <lastmod>{last}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>""")
+        for it in items:
+            urls.append(f"""  <url>
+    <loc>{SITE}/{it.get("lang", nl_lang)}/newsletter-{it["slug"]}.html</loc>
+    <lastmod>{it["date"]}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>""")
+    block = "  <!-- newsletter:inicio -->\n" + "\n\n".join(urls) + ("\n" if urls else "") + "  <!-- newsletter:fin -->\n"
+    s = s.replace("</urlset>", block + "\n</urlset>", 1)
+    path.write_text(s, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
