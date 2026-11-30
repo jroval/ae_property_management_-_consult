@@ -3403,8 +3403,14 @@ p.image-note,
   margin-top: var(--space-6);
 }
 
-.newsletter-card .listing-card__collage img:first-of-type {
-  aspect-ratio: 16 / 9;
+/* Listado sin fotos: cada número es una entrada con línea superior */
+.newsletter-card {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.newsletter-card h2 {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
 }
 
 .listing-card p.newsletter-card__excerpt {
@@ -3485,7 +3491,9 @@ p.image-note,
 }
 
 .newsletter-issue__body img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 80vh;
   height: auto;
   margin-block: var(--space-4);
 }

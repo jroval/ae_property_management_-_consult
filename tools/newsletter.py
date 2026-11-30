@@ -97,8 +97,14 @@ T = {
 # Párrafos del pie de Mailchimp que no se publican
 SKIP_TEXT = re.compile(
     r"unsubscribe|darse de baja|darte de baja|abmelden|update your preferences|"
-    r"actualizar (tus|sus) preferencias|view this email|ver este (correo|email)|"
+    r"actualizar (tus|sus) preferencias|view this email|(ver|visualiza|visualizar) este (correo|email)|"
     r"im browser ansehen|copyright|\*\|", re.I)
+# Emojis: el correo los usa, la web no
+EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍⃣]")
+
+
+def no_emoji(s):
+    return re.sub(r"\s{2,}", " ", EMOJI.sub("", s)).strip()
 # Bloques del correo que no son contenido (cabecera previa, pie, iconos sociales)
 SKIP_BLOCK = re.compile(r"preheader|preview|footer|canspam|social|follow|monkey|rewards", re.I)
 
@@ -166,10 +172,13 @@ class Cleaner(HTMLParser):
         elif out in ("ul", "ol"):
             self._close_block()
             self.out.append(f"<{out}>")
-        elif self.block is not None:
+        else:
+            # enlace o negrita fuera de un párrafo (p. ej. un botón): abre uno
+            if self.block is None:
+                self.block = ["p", []]
             if out == "a":
                 href = (a.get("href") or "").strip()
-                if re.match(r"(https?:|mailto:)", href) and "*|" not in href:
+                if re.match(r"(https?:|mailto:)", href) and "*|" not in href and "[UNIQID]" not in href:
                     self.block[1].append(f'<a href="{esc(href)}" rel="noopener">')
                 else:
                     self.stack[-1] = (tag, None, skipping)
@@ -203,7 +212,7 @@ class Cleaner(HTMLParser):
     def handle_data(self, data):
         if self.skip:
             return
-        text = re.sub(r"\s+", " ", data)
+        text = re.sub(r"\s+", " ", EMOJI.sub("", data))
         if not text.strip() and not (self.block and self.block[1]):
             return
         if self.block is None:
@@ -222,7 +231,7 @@ class Cleaner(HTMLParser):
             return
         self._close_block()
         self.images.append(src)
-        self.out.append(("img", src, a.get("alt") or ""))
+        self.out.append(("img", src, no_emoji(a.get("alt") or "")))
 
     def _close_block(self):
         if self.block is None:
@@ -346,16 +355,11 @@ def build_listing(items, nl_lang, subscribe):
             il = it.get("lang", nl_lang)
             href = f"newsletter-{it['slug']}.html" if lang == il else f"../{il}/newsletter-{it['slug']}.html"
             hl = "" if lang == il else f' hreflang="{il}"'
-            img = ""
-            if it.get("cover"):
-                c = it["cover"]
-                img = (f'\n              <div class="listing-card__collage">\n                <img src="../{c["src"]}" alt="" '
-                       f'width="{c["w"]}" height="{c["h"]}" loading="lazy">\n              </div>')
             note = t["only"][il]
             note = f' <span class="newsletter-card__lang">· {esc(note)}</span>' if note else ""
             excerpt = f"\n              <p class=\"newsletter-card__excerpt\">{esc(it['excerpt'])}</p>" if it["excerpt"] else ""
             cards.append(f"""          <article class="listing-card newsletter-card" data-reveal>
-            <a class="listing-card__link" href="{href}"{hl}>{img}
+            <a class="listing-card__link" href="{href}"{hl}>
               <p><time datetime="{it['date']}">{esc(fmt_date(it['date'], lang))}</time>{note}</p>
               <h2>{esc(it['title'])}</h2>{excerpt}
               <span class="listing-card__cta">{esc(t['read'])}</span>
@@ -389,7 +393,7 @@ def build_listing(items, nl_lang, subscribe):
 def parse_feed(raw):
     root = ET.fromstring(raw)
     for item in root.iter("item"):
-        title = (item.findtext("title") or "").strip()
+        title = no_emoji(item.findtext("title") or "")
         link = (item.findtext("link") or "").strip()
         guid = (item.findtext("guid") or link or title).strip()
         pub = item.findtext("pubDate")
@@ -424,6 +428,9 @@ def main():
             # el título ya sale en el h1 de la página: se quita si el correo lo repite
             same = lambda x: re.sub(r"<[^>]+>|\W", "", html.unescape(x)).lower() == re.sub(r"\W", "", e["title"]).lower()
             parts = [x for x in c.result() if not (isinstance(x, str) and x.startswith("<h") and same(x))]
+            # las imágenes antes del primer texto son la cabecera del correo (el logo): fuera
+            while parts and isinstance(parts[0], tuple):
+                parts.pop(0)
             cover, body, n = None, [], 0
             for p in parts:
                 if isinstance(p, tuple):

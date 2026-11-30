@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "guid": "https://mailchi.mp/b145f115cbfa/meet-our-new-staff-16537168",
+    "slug": "2026-11-drive-arrive-in-style-exclusive-perks-for-your-next-stay",
+    "title": "Drive & Arrive in Style; Exclusive perks for your next stay",
+    "date": "2026-11-06",
+    "lang": "en",
+    "excerpt": "At AE Properties, our commitment is to ensure every moment of your stay gets better and easier. From the second you plan your trip to the moment you step foot inside your…",
+    "cover": {
+      "src": "assets/images/newsletter/2026-11-drive-arrive-in-style-exclusive-perks-for-your-next-stay/01.webp",
+      "w": 1536,
+      "h": 1024
+    }
+  },
+  {
+    "guid": "https://mailchi.mp/4fcdc2a4f8bf/meet-our-new-staff",
+    "slug": "2026-10-meet-our-new-staff",
+    "title": "Meet our new staff!",
+    "date": "2026-10-07",
+    "lang": "en",
+    "excerpt": "Dear clients, I hope you are having a great week. A few days ago, I shared the new AE Properties website with you, and today I wanted to take a step further and officially…",
+    "cover": {
+      "src": "assets/images/newsletter/2026-10-meet-our-new-staff/01.webp",
+      "w": 896,
+      "h": 1195
+    }
+  }
+]
