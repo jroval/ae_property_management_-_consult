@@ -3525,3 +3525,34 @@ p.image-note,
   height: 1.25em;
   flex-shrink: 0;
 }
+
+/* Propiedad sin fotos todavía */
+.listing-card__collage--empty {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-border-soft);
+  background-color: var(--color-background-elevated);
+}
+
+.listing-card .listing-card__soon {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.property-photos-soon {
+  margin-top: var(--space-8);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* Aviso de imagen generada en las tarjetas de la home */
+.showroom-panel__note {
+  color: rgba(246, 244, 238, 0.7);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-style: italic;
+}
+
