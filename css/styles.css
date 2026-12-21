@@ -3184,6 +3184,11 @@ ul.price-list {
   aspect-ratio: 16 / 10;
 }
 
+/* Una sola foto: misma altura que las tarjetas con collage */
+.listing-card__collage img:only-of-type {
+  aspect-ratio: 1 / 1;
+}
+
 .listing-card__link:hover img {
   opacity: 0.85;
 }
