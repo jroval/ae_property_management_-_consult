@@ -3556,3 +3556,57 @@ p.image-note,
   font-style: italic;
 }
 
+/* Ficha de propiedad: subtítulo, datos clave y ficha técnica */
+.services-editorial__heading p.property-tagline {
+  color: var(--color-text-secondary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  font-style: italic;
+}
+
+.services-editorial__heading p.property-key {
+  color: var(--color-gold);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+}
+
+.property-facts-wrap h2 {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-regular);
+}
+
+.property-facts dd {
+  text-align: right;
+}
+
+/* Ficha técnica con valores largos: etiqueta encima del valor */
+.property-facts--stacked div {
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.property-facts--stacked dd {
+  text-align: left;
+  line-height: 1.5;
+}
+
+/* Ficha de propiedad: apartados dentro del texto y frase final */
+.property-details__text h3 {
+  margin-top: var(--space-4);
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-regular);
+}
+
+.property-details__text p.property-closing {
+  color: var(--color-gold);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-style: italic;
+}
+
